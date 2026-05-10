@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: gossipstokvels_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: gossipstokvels_db
+      POSTGRES_USER: gossipstokvels_user
+      POSTGRES_PASSWORD: gossipstokvels_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - gossipstokvels_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gossipstokvels_user -d gossipstokvels_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  gossipstokvels_pgdata:

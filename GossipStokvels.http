@@ -1,0 +1,54 @@
+@HostAddress = http://localhost:5076
+@phoneNumber = +27821234567
+@token = PASTE_TOKEN_HERE
+
+### Health
+GET {{HostAddress}}/api/health
+Accept: application/json
+
+### Auth - Request OTP
+POST {{HostAddress}}/api/auth/request-otp
+Content-Type: application/json
+
+{
+  "phoneNumber": "{{phoneNumber}}"
+}
+
+### Auth - Verify OTP (use code printed in server logs)
+POST {{HostAddress}}/api/auth/verify-otp
+Content-Type: application/json
+
+{
+  "phoneNumber": "{{phoneNumber}}",
+  "code": "123456"
+}
+
+### Get current user
+GET {{HostAddress}}/api/users/me
+Authorization: Bearer {{token}}
+
+### Create stokvel
+POST {{HostAddress}}/api/stokvels
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Friday Night Stokvel"
+}
+
+### List my stokvels
+GET {{HostAddress}}/api/stokvels
+Authorization: Bearer {{token}}
+
+### Invite member to a stokvel (replace {stokvelId})
+POST {{HostAddress}}/api/stokvels/{stokvelId}/invite
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "phoneNumber": "+27829876543"
+}
+
+### List members of a stokvel
+GET {{HostAddress}}/api/stokvels/{stokvelId}/members
+Authorization: Bearer {{token}}
